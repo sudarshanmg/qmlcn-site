@@ -244,6 +244,7 @@
     stage.addEventListener("pointerdown", (e) => {
       const el = e.target.closest("[data-slider]");
       if (!el) return;
+      e.preventDefault(); // a drag must not select the page's text
       const k = el.dataset.slider;
       const move = (ev) => {
         const r = stage.querySelector("[data-slider]").getBoundingClientRect();

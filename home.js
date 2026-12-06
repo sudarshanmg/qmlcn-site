@@ -177,7 +177,7 @@
     launcher: (t) => {
       const apps = [["terminal", "Terminal", ["Ctrl", "Alt", "T"]], ["folder", "Files", ["Super", "E"]], ["globe", "Browser"], ["gear", "Settings"]];
       const kb = (k) => `<span style="${st({ fontFamily: t.font, fontSize: t.textXs, color: "currentColor", opacity: 0.65 })}">${k}</span>`;
-      return `<div class="block" style="${st({ background: t.surface(t.popover), border: `${t.borderWidth}px solid ${t.border}`, borderRadius: t.radiusXl, boxShadow: t.elevation(t.shadow) || "none", overflow: "hidden" })}">
+      return `<div class="block" style="${st({ background: t.popover, border: `${t.borderWidth}px solid ${t.border}`, borderRadius: t.radiusXl, boxShadow: t.elevation(t.shadow) || "none", overflow: "hidden" })}">
         <div style="${st({ display: "flex", alignItems: "center", gap: 10, padding: `0 ${t.controlPadding + 2}px`, height: t.controlHeightLg + 10, borderBottom: `${t.borderWidth}px solid ${t.border}` })}">
           ${icon("search", 16, t.mutedForeground)}<span style="${txt(t, t.mutedForeground)}">Search apps and files…</span></div>
         <div style="${st({ padding: 6 })}"><div style="${txt(t, t.mutedForeground, "textXs", 500, { padding: "6px 8px" })}">Applications</div>
@@ -263,6 +263,7 @@
   host.addEventListener("pointerdown", (e) => {
     const el = e.target.closest("[data-slider]");
     if (!el) return;
+    e.preventDefault(); // a drag must not select the page's text
     const key = el.dataset.slider;
     const [id, k] = key.split(".");
     const move = (ev) => {

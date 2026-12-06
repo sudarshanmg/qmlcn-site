@@ -327,7 +327,7 @@
         { n: "currentIndex", t: "number", d: 0, min: 0, max: 9 },
         { n: "open", t: "bool", d: true, doc: "Demo state: popup shown" },
         C_RADIUS("Theme.radiusMd"), C("backgroundColor", "Theme.secondary"), C("foregroundColor", "Theme.foreground"),
-        C("borderColor", "Theme.input"), N("borderWidth", "Theme.borderWidth", 0, 4), C("popupColor", "Theme.surface(Theme.popover)"),
+        C("borderColor", "Theme.input"), N("borderWidth", "Theme.borderWidth", 0, 4), C("popupColor", "Theme.popover"),
         C("highlightColor", "Theme.accent"), C("highlightedTextColor", "Theme.accentForeground"), { n: "shadow", t: "bool", d: null, hint: "Theme.shadowEnabled" },
       ],
       render: (p, t) => {
@@ -342,7 +342,7 @@
         })}"><span style="${ink(t, "var(--ink)", "textSm", t.controlWeight)}">${esc(items[p.currentIndex] ?? "")}</span><svg width="${Math.round(t.textSm * 10 / 16)}" height="${Math.round(t.textSm * 14 / 16)}" viewBox="0 0 10 14" aria-hidden="true" style="flex:none"><path d="M2 5l3-2.8 3 2.8M2 9l3 2.8 3-2.8" fill="none" stroke="${t.mutedForeground}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
         const hi = or(p.highlightColor, t.accent), hiInk = or(p.highlightedTextColor, t.accentForeground);
         const pop = !p.open ? "" : `<div style="${st({ position: "absolute", top: t.controlHeight + 4, left: 0, width: 220, padding: 4, boxSizing: "border-box",
-          background: or(p.popupColor, t.surface(t.popover)), border: `${t.borderWidth}px solid ${t.border}`, borderRadius: r,
+          background: or(p.popupColor, t.popover), border: `${t.borderWidth}px solid ${t.border}`, borderRadius: r,
           boxShadow: t.elevation(or(p.shadow, t.shadow)), zIndex: 2 })}">${items.map((x, i) => `<div class="qh" data-act="currentIndex:${i}" style="${st({
             "--bg": "transparent", "--hov": hi, "--ink": t.popoverForeground, "--hink": hiInk, position: "relative",
             height: t.rowHeight, padding: "0 10px 0 8px", borderRadius: Math.max(0, r - 2), display: "flex", justifyContent: "space-between", cursor: "default",
@@ -384,12 +384,12 @@
       title: "Menu",
       tall: true,
       props: [
-        C_RADIUS("Theme.radiusMd"), C("backgroundColor", "Theme.surface(Theme.popover)"), C("borderColor", "Theme.border"),
+        C_RADIUS("Theme.radiusMd"), C("backgroundColor", "Theme.popover"), C("borderColor", "Theme.border"),
         N("borderWidth", "Theme.borderWidth", 0, 4), { n: "shadow", t: "bool", d: null, hint: "Theme.shadowEnabled" },
         N("itemRadius", "Theme.radiusSm", 0, 20, 1, "MenuItem radius"), C("highlightColor", "Theme.accent", "MenuItem highlightColor"),
       ],
       render: (p, t) => `<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">${button({ text: "Actions" }, t)}${
-        surfaceBox(p, t, { bg: t.surface(t.popover), radius: t.radiusMd }, menuRows(p, t), { width: 192, padding: 4, boxSizing: "border-box" })}</div>`,
+        surfaceBox(p, t, { bg: t.popover, radius: t.radiusMd }, menuRows(p, t), { width: 192, padding: 4, boxSizing: "border-box" })}</div>`,
       code: (p, a, q) => {
         const own = a.filter((l) => !/^(itemRadius|highlightColor)/.test(l));
         const it = [p.itemRadius != null ? `radius: ${p.itemRadius}` : "", p.highlightColor ? `highlightColor: "${window.QMLCN.qmlColor(p.highlightColor)}"` : ""].filter(Boolean).map((x) => "; " + x).join("");
@@ -404,11 +404,11 @@
       tall: true,
       props: [
         { n: "content", t: "text", d: "Width and height of the panel, in pixels.", doc: "Demo text" },
-        C_RADIUS("Theme.radiusMd"), C("backgroundColor", "Theme.surface(Theme.popover)"), C("borderColor", "Theme.border"),
+        C_RADIUS("Theme.radiusMd"), C("backgroundColor", "Theme.popover"), C("borderColor", "Theme.border"),
         N("borderWidth", "Theme.borderWidth", 0, 4), { n: "shadow", t: "bool", d: null, hint: "Theme.shadowEnabled" },
       ],
       render: (p, t) => `<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${button({ text: "Dimensions" }, t)}${
-        surfaceBox(p, t, { bg: t.surface(t.popover), radius: t.radiusMd }, `<div style="${ink(t, t.popoverForeground, "textSm", 600)}">Dimensions</div><div style="${ink(t, t.mutedForeground)};margin-top:4px">${esc(p.content)}</div>`, { width: 240, padding: 16, boxSizing: "border-box" })}</div>`,
+        surfaceBox(p, t, { bg: t.popover, radius: t.radiusMd }, `<div style="${ink(t, t.popoverForeground, "textSm", 600)}">Dimensions</div><div style="${ink(t, t.mutedForeground)};margin-top:4px">${esc(p.content)}</div>`, { width: 240, padding: 16, boxSizing: "border-box" })}</div>`,
       code: (p, a, q) => q("Button", ['text: "Dimensions"', "onClicked: pop.open()"], [q("Popover", ["id: pop", ...a.filter((l) => !l.startsWith("content"))],
         [`Label { text: ${JSON.stringify(p.content)}; muted: true }`])]),
     },
@@ -419,12 +419,12 @@
       props: [
         { n: "title", t: "text", d: "Delete 3 files?" },
         { n: "description", t: "text", d: "They go to the trash. You can restore them from there." },
-        C_RADIUS("Theme.radiusLg"), C("backgroundColor", "Theme.surface(Theme.background)"), C("borderColor", "Theme.border"),
+        C_RADIUS("Theme.radiusLg"), C("backgroundColor", "Theme.background"), C("borderColor", "Theme.border"),
         N("borderWidth", "Theme.borderWidth", 0, 4), C("titleColor", "Theme.foreground"), C("descriptionColor", "Theme.mutedForeground"),
         C("overlayColor", "black at 50%"), { n: "shadow", t: "bool", d: null, hint: "Theme.shadowEnabled" },
       ],
       render: (p, t) => `<div style="${st({ position: "absolute", inset: 0, display: "grid", placeItems: "center", background: or(p.overlayColor, "rgba(0,0,0,.5)") })}">${
-        surfaceBox(p, t, { bg: t.surface(t.background), radius: t.radiusLg }, `
+        surfaceBox(p, t, { bg: t.background, radius: t.radiusLg }, `
           <div style="${ink(t, or(p.titleColor, t.foreground), "textLg", 600)}">${esc(p.title)}</div>
           <div style="${ink(t, or(p.descriptionColor, t.mutedForeground))};margin-top:8px">${esc(p.description)}</div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:24px">${button({ text: "Cancel" }, t)}${button({ text: "Delete", variant: "destructive" }, t)}</div>`,
@@ -436,11 +436,11 @@
       title: "Tooltip",
       props: [
         { n: "text", t: "text", d: "Save (Ctrl+S)" },
-        C_RADIUS("Theme.radiusSm"), C("backgroundColor", "Theme.surface(Theme.popover)"), C("foregroundColor", "Theme.popoverForeground"),
+        C_RADIUS("Theme.radiusSm"), C("backgroundColor", "Theme.popover"), C("foregroundColor", "Theme.popoverForeground"),
         C("borderColor", "Theme.border"), { n: "shadow", t: "bool", d: null, hint: "Theme.shadowEnabled" },
       ],
       render: (p, t) => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="${st({
-        padding: "4px 8px", borderRadius: or(p.radius, t.radiusSm), background: or(p.backgroundColor, t.surface(t.popover)),
+        padding: "4px 8px", borderRadius: or(p.radius, t.radiusSm), background: or(p.backgroundColor, t.popover),
         border: `${t.borderWidth}px solid ${or(p.borderColor, t.border)}`,
         fontFamily: t.font, fontSize: t.textXs, color: or(p.foregroundColor, t.popoverForeground), boxShadow: t.elevation(or(p.shadow, t.shadow)),
       })}">${esc(p.text)}</span>${button({ text: "Save" }, t)}</div>`,

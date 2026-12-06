@@ -244,3 +244,6 @@ kbd { font: 500 0.7rem var(--mono); }
 .qtab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .qinput:hover { border-color: var(--hb) !important; }
 .qinput:focus { border-color: var(--focus) !important; box-shadow: 0 0 0 var(--rw) var(--ring); }
+
+/* Sliders drag; they never select text. */
+[data-slider] { user-select: none; -webkit-user-select: none; }
