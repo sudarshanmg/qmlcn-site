@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qmlcn: the design system for Qt Quick</title>
+  <meta name="description" content="Accessible, themeable Qt Quick components for desktop apps, shells and touch panels. Copy the source into your project, then customize, extend and rice it into your own.">
+  <script>document.documentElement.dataset.scheme = localStorage.getItem("qmlcn-scheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="qmlcn home"><span class="logo" aria-hidden="true"></span>qmlcn</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="docs.html#/">Docs</a>
+        <a href="docs.html#/button">Components</a>
+        <a href="docs.html#/theme">Themes</a>
+      </nav>
+      <div class="header-tools">
+        <button class="search-btn" type="button" data-search aria-label="Search components"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search components</span><kbd>Ctrl K</kbd></button>
+        <a class="icon-btn" href="https://github.com/sudarshanmg/qmlcn" aria-label="qmlcn on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        </a>
+        <button class="icon-btn scheme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <a class="pill" href="docs.html#/theme">New: theme builder and per-component overrides <span aria-hidden="true">→</span></a>
+      <h1 id="hero-title">The design system Qt&nbsp;Quick was missing</h1>
+      <p class="lede">Accessible, themeable components for desktop apps, shells and touch panels.
+        Copy the source into your project, then customize, extend and rice it into something that’s yours.</p>
+      <div class="ctas">
+        <a class="btn" href="docs.html#/">Get Started</a>
+        <a class="btn secondary" href="docs.html#/button">View Components</a>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Examples built with qmlcn components">
+      <div class="preview-bar" role="group" aria-label="Preview settings">
+        <div class="seg" role="radiogroup" aria-label="Theme" data-target="theme"></div>
+        <div class="seg" role="radiogroup" aria-label="Density" data-target="density">
+          <button type="button" role="radio" aria-checked="false" data-value="compact">Compact</button>
+          <button type="button" role="radio" aria-checked="true" data-value="default">Default</button>
+          <button type="button" role="radio" aria-checked="false" data-value="touch">Touch</button>
+        </div>
+      </div>
+      <div class="blocks" id="blocks"></div>
+      <p class="showcase-note">Live HTML mirrors of the QML components, drawn from the same tokens. Click around.</p>
+    </section>
+
+    <section class="section" aria-labelledby="surfaces-title">
+      <div class="section-head center">
+        <h2 id="surfaces-title">One system for every surface Qt draws on.</h2>
+        <p>Web kits size for the browser. qmlcn sizes for the device: set a density and every control follows.</p>
+      </div>
+      <div class="features">
+        <article>
+          <h3>Desktop apps</h3>
+          <p>Compact and default densities, the system UI font and the user’s text size, keyboard focus rings. Linux, Windows and macOS.</p>
+          <code>Theme.density = "compact"</code>
+        </article>
+        <article>
+          <h3>Shells and rices</h3>
+          <p>Works in Quickshell as it is. Translucent surfaces, shadows, your own motion, and overrides on every component.</p>
+          <code>Menu { backgroundColor: "#e61e1e2e" }</code>
+        </article>
+        <article>
+          <h3>Touch panels</h3>
+          <p>44&nbsp;px targets and larger type in touch density. Runs on Qt’s software renderer, so no GPU is needed.</p>
+          <code>QT_QUICK_BACKEND=software</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split" aria-labelledby="yours-title">
+      <div class="section-head">
+        <h2 id="yours-title">Make it yours. All of it.</h2>
+        <p>A theme is one small file: two color schemes and the feel. Radius, borders, focus rings, translucency,
+          shadows, label weight and motion. Already have a palette in CSS? It converts in one command. Then any single component can break the rules.</p>
+        <div class="ctas left">
+          <a class="btn" href="docs.html#/theme">Open the theme builder</a>
+          <a class="btn secondary" href="docs.html#/slider">Try a playground</a>
+        </div>
+      </div>
+      <div class="code-stack">
+        <pre class="terminal" aria-label="A theme with feel settings"><code><span class="tc">// ui/theme.mjs</span>
+export const theme = {
+  "radius": 16,
+  "surfaceOpacity": 0.72,
+  "shadow": { "enabled": true, "blur": 0.8, "offsetY": 8 },
+  "motion": { "scale": 1.3, "easing": "outBack" },
+  "dark": { "primary": "#7aa2f7", <span class="tc">…</span> }
+}</code></pre>
+        <pre class="terminal" aria-label="Per-component overrides"><code>Button { text: "Pill"; radius: height / 2 }
+Switch { checkedColor: "#88c0d0" }
+Slider { trackHeight: 10; handleSize: 22 }</code></pre>
+      </div>
+    </section>
+
+    <section class="section split" aria-labelledby="own-title">
+      <div class="section-head">
+        <h2 id="own-title">Open code. Copied in, not installed.</h2>
+        <p><code>qmlcn add</code> writes plain QML into your project. There’s no package to update and no upstream to fight.
+          Behavior comes from Qt Quick Templates, so keyboard, focus and accessibility work the way Qt users expect.</p>
+        <div class="command"><code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/sudarshanmg/qmlcn/main/bin/qmlcn -o ~/.local/bin/qmlcn &amp;&amp; chmod +x ~/.local/bin/qmlcn</code><button class="copy" type="button" data-copy="install-cmd">Copy</button></div>
+      </div>
+      <pre class="terminal" aria-label="Terminal output"><code><span class="tp">$</span> qmlcn init
+<span class="tp">$</span> qmlcn add button card switch
+  wrote    ui/FocusRing.qml
+  wrote    ui/Elevation.qml
+  wrote    ui/Button.qml
+  wrote    ui/Card.qml
+  wrote    ui/Switch.qml</code></pre>
+    </section>
+
+    <section class="section" aria-labelledby="real-title">
+      <div class="section-head center">
+        <h2 id="real-title">Rendered by Qt, not a browser.</h2>
+        <p>The examples above are HTML so you can try them here. This is the gallery running in Qt Quick on the same tokens.</p>
+      </div>
+      <img class="shot" src="assets/gallery.png" width="2800" height="2418" loading="lazy"
+           alt="The qmlcn gallery rendered by Qt Quick: buttons, toggles, switches, checkboxes, sliders, inputs, a select, tabs, badges, avatars and menus in a dark theme.">
+    </section>
+
+    <section class="closing" aria-labelledby="close-title">
+      <h2 id="close-title">Start building.</h2>
+      <p><span data-count>23</span> components today. Menu bar, toolbar, split view, tree and table views are next.</p>
+      <div class="ctas">
+        <a class="btn" href="docs.html#/">Get Started</a>
+        <a class="btn secondary" href="https://github.com/sudarshanmg/qmlcn">Star on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built on Qt Quick Templates. MIT licensed.</p>
+    <a href="https://github.com/sudarshanmg/qmlcn">Source on GitHub</a>
+  </footer>
+
+  <script src="themes.js"></script>
+  <script src="registry.js"></script>
+  <script src="engine.js"></script>
+  <script src="components.js"></script>
+  <script src="site.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
