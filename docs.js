@@ -57,6 +57,7 @@
       // Text is demo content, so always show it; anything else only when changed.
       if (v === null || v === undefined || v === "" || (v === d.d && d.t !== "text")) return [];
       if (d.t === "color") return [`${d.n}: "${qmlColor(v)}"`];
+      if (d.t === "enum" && d.qml) return [`${d.n}: ${window.QMLCN_UI.qmlEnum(d.qml, v, d.size)}`];
       if (d.t === "text" || d.t === "enum") return [`${d.n}: ${JSON.stringify(v)}`];
       return [`${d.n}: ${v}`];
     });
@@ -180,7 +181,7 @@
           const id = `p-${d.n}`, v = p[d.n];
           const lab = `<label for="${id}">${d.n}</label>`;
           if (d.t === "text") return `<div class="prop">${lab}<input id="${id}" data-p="${d.n}" value="${esc(v)}"></div>`;
-          if (d.t === "enum") return `<div class="prop">${lab}<select id="${id}" data-p="${d.n}">${d.o.map((o) => `<option ${o === v ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
+          if (d.t === "enum") return `<div class="prop">${lab}<select id="${id}" data-p="${d.n}">${d.o.map((o) => `<option value="${o}" ${o === v ? "selected" : ""}>${d.qml ? window.QMLCN_UI.qmlEnum(d.qml, o, d.size) : o}</option>`).join("")}</select></div>`;
           if (d.t === "bool" && d.d === null) return `<div class="prop">${lab}<select id="${id}" data-p="${d.n}" data-tri>
             <option value="" ${v === null ? "selected" : ""}>theme</option><option value="true" ${v === true ? "selected" : ""}>true</option><option value="false" ${v === false ? "selected" : ""}>false</option></select></div>`;
           if (d.t === "bool") return `<div class="prop prop-bool"><label for="${id}">${d.n}</label><input id="${id}" type="checkbox" data-p="${d.n}" ${v ? "checked" : ""}></div>`;

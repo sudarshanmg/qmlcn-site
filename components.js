@@ -99,14 +99,17 @@
 
   // ── The components ─────────────────────────────────────────
   const C_RADIUS = (hint) => N("radius", hint, 0, 40);
+  // QML enum value for an option, e.g. qmlEnum("Button", "sm") -> "Button.Small".
+  const ENUM_NAMES = { default: "Default", sm: "Small", lg: "Large" };
+  const qmlEnum = (type, o, size) => `${type}.${size && o === "default" ? "Regular" : ENUM_NAMES[o] || o[0].toUpperCase() + o.slice(1)}`;
 
   const specs = {
     button: {
       title: "Button",
       props: [
         { n: "text", t: "text", d: "Save changes" },
-        { n: "variant", t: "enum", d: "default", o: ["default", "primary", "destructive", "secondary", "outline", "ghost", "link"] },
-        { n: "size", t: "enum", d: "default", o: ["default", "sm", "lg", "icon"] },
+        { n: "variant", t: "enum", qml: "Button", d: "default", o: ["default", "primary", "destructive", "secondary", "outline", "ghost", "link"] },
+        { n: "size", t: "enum", qml: "Button", size: true, d: "default", o: ["default", "sm", "lg", "icon"] },
         { n: "enabled", t: "bool", d: true },
         C_RADIUS("Theme.radiusMd"),
         C("backgroundColor", "per variant"), C("foregroundColor", "per variant"),
@@ -121,8 +124,8 @@
       props: [
         { n: "text", t: "text", d: "B" },
         { n: "checked", t: "bool", d: false },
-        { n: "variant", t: "enum", d: "default", o: ["default", "outline"] },
-        { n: "size", t: "enum", d: "default", o: ["default", "sm", "lg"] },
+        { n: "variant", t: "enum", qml: "Toggle", d: "default", o: ["default", "outline"] },
+        { n: "size", t: "enum", qml: "Toggle", size: true, d: "default", o: ["default", "sm", "lg"] },
         C_RADIUS("Theme.radiusMd"), C("checkedColor", "foreground at 10%"), C("hoverColor", "Theme.accent"),
         C("foregroundColor", "Theme.mutedForeground"), C("checkedForegroundColor", "Theme.foreground"),
         C("borderColor", "Theme.input"), N("borderWidth", "Theme.borderWidth (outline)", 0, 6),
@@ -136,13 +139,13 @@
         { n: "items", t: "text", d: "Left, Center, Right", doc: "Toggle texts (comma separated)" },
         { n: "exclusive", t: "bool", d: true },
         { n: "current", t: "number", d: 0, min: 0, max: 9, doc: "Demo state: which toggle is on" },
-        { n: "variant", t: "enum", d: "outline", o: ["default", "outline"], doc: "Set on each Toggle" },
+        { n: "variant", t: "enum", qml: "Toggle", d: "outline", o: ["default", "outline"], doc: "Set on each Toggle" },
         C("checkedColor", "foreground at 10%"),
       ],
       render: (p, t) => `<div role="group" style="${st({ display: "flex", gap: 4 })}">${list(p.items).map((x, i) =>
         toggle({ ...p, text: x, checked: i === p.current }, t, `current:${i}`)).join("")}</div>`,
       code: (p, a, q) => q("ToggleGroup", a.filter((l) => /^exclusive/.test(l)),
-        list(p.items).map((x, i) => `Toggle { text: ${JSON.stringify(x)}${p.variant !== "default" ? `; variant: "${p.variant}"` : ""}${
+        list(p.items).map((x, i) => `Toggle { text: ${JSON.stringify(x)}${p.variant !== "default" ? `; variant: ${qmlEnum("Toggle", p.variant)}` : ""}${
           p.checkedColor ? `; checkedColor: "${window.QMLCN.qmlColor(p.checkedColor)}"` : ""}${i === p.current ? "; checked: true" : ""} }`)),
     },
 
@@ -150,7 +153,7 @@
       title: "Badge",
       props: [
         { n: "text", t: "text", d: "Connected" },
-        { n: "variant", t: "enum", d: "default", o: ["default", "secondary", "outline", "destructive"] },
+        { n: "variant", t: "enum", qml: "Badge", d: "default", o: ["default", "secondary", "outline", "destructive"] },
         C("color", "per variant"), C("foregroundColor", "per variant"), N("radius", "height / 2", 0, 12),
       ],
       render: (p, t) => {
@@ -213,7 +216,7 @@
       </div>`,
       code: (p, a, q) => q("Card", a.map((l) => l.replace(/^borderColor/, "border.color")).concat(
         ["Layout.fillWidth: true"]), ['Label { text: "Updates, mentions and reminders." }',
-        'footer: [\n    Button { text: "Not now" },\n    Button { text: "Allow"; variant: "primary" }\n]']),
+        'footer: [\n    Button { text: "Not now" },\n    Button { text: "Allow"; variant: Button.Primary }\n]']),
     },
 
     checkbox: {
@@ -429,7 +432,7 @@
           <div style="${ink(t, or(p.descriptionColor, t.mutedForeground))};margin-top:8px">${esc(p.description)}</div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:24px">${button({ text: "Cancel" }, t)}${button({ text: "Delete", variant: "destructive" }, t)}</div>`,
         { width: 400, maxWidth: "90%", padding: 24, boxSizing: "border-box" })}</div>`,
-      code: (p, a, q) => q("Dialog", ["id: confirm", ...a], ['actions: [\n    Button { text: "Cancel"; onClicked: confirm.reject() },\n    Button { text: "Delete"; variant: "destructive"; onClicked: confirm.accept() }\n]']) + "\n// confirm.open()",
+      code: (p, a, q) => q("Dialog", ["id: confirm", ...a], ['actions: [\n    Button { text: "Cancel"; onClicked: confirm.reject() },\n    Button { text: "Delete"; variant: Button.Destructive; onClicked: confirm.accept() }\n]']) + "\n// confirm.open()",
     },
 
     tooltip: {
@@ -517,5 +520,5 @@
   };
 
   window.QMLCN_SPECS = specs;
-  window.QMLCN_UI = { st, esc, or, button };
+  window.QMLCN_UI = { st, esc, or, button, qmlEnum };
 })();
